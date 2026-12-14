@@ -42,10 +42,10 @@ jobs:
 
     steps:
       - name: Check out runtime packaging
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check out pinned whisper.cpp source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ggml-org/whisper.cpp
           ref: v1.8.3
@@ -122,7 +122,7 @@ jobs:
           fi
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PACKAGE_NAME }}
           path: |
@@ -135,7 +135,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download platform builds
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: release-assets
           merge-multiple: true
